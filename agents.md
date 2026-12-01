@@ -1,6 +1,6 @@
 # Followup Frontend — feature/robot_work_1
 
-Project version: 4.12.9 (package). Goal: modernize the Angular/Ionic app for Followup v4.
+Project version: 4.12.10 (package). Goal: modernize the Angular/Ionic app for Followup v4.
 
 ## Findings
 
@@ -91,6 +91,7 @@ Whenever stamping a new version or preparing a release promotion (alpha or produ
      3. Updating the parent repository (`followup_master/v4.0.0`) git submodule pointer and committing to `main`.
 
 ## Running change log (frontend)
+- 2026-11-30: Promoted frontend to `4.12.10` on alpha to record the coordinated API `4.12.4` and Database `v4.12.4_01` Wizard Bridge active facility and client-group scope filtering across `Master Summary`, `Star Summary`, and `Conversations & Messages` (`EXPECTED_API_VERSION = '4.12.4'`, 26 recorded releases in `shell.component.spec.ts`).
 - 2026-11-30: Stamped frontend `4.12.9` to record the coordinated API `4.12.3` and Database `v4.12.3_01` Wizard Bridge `Conversations & Messages` reporting sheet rollout in Service Health (`src/app/shell/service-health-change-log.data.ts` and `EXPECTED_API_VERSION = '4.12.3'` in `src/app/shell/shell.component.ts`). Updated shell release assertions to 25 recorded releases in `src/app/shell/shell.component.spec.ts`.
 - 2026-10-20: Promoted frontend to `4.12.8` on alpha. Resolved single primary contact requirement and additional contact removal on patient form. Addressed clinic feedback (specifically Haven single-contact HIPAA constraints) where creating or editing a patient previously required entering two distinct contacts. The top demographic phone number field is now clearly labeled 'Primary Contact Phone #' with a required asterisk, while remaining the only mandatory contact for patient creation. Removed automatic instantiation of an empty additional contact on patient creation, changed subsequent contact card titles to 'Contact N', and enabled the 'Remove Contact' button on all additional contacts (including Contact 1) down to 0 additional contacts. Added comprehensive regression tests in `patient-form.component.spec.ts` (53/53 passing). Updated shell change log to 24 recorded releases.
 - 2026-10-19: Promoted frontend to `4.12.7` on alpha. Production v4.12.2 launch sign-off, printable Service Health change log report, and version pinning. Pinned Frontend (v4.12.7) and API (v4.12.2) to their expected deployed runtime baselines in `shell.component.ts`. Added dedicated `@media print` stylesheets in `shell.component.scss` and a one-click `Print` action in `shell.component.html` ensuring the Service Health drawer and complete 23-release change log render cleanly to PDF/paper without 320px scroll clipping, dark background artifacts, or application chrome interference. Consolidated the full production launch audit trail into `src/app/shell/service-health-change-log.data.ts`, documenting pre-launch Azure SQL backups, database migration execution (3.11.0, 3.12.0, and 4.12.2 compatibility), duplicate client `aJKJBKRe` deactivation, production API 4.12.2 telemetry deployment, and clinical dashboard accuracy fixes. Unit tested with 18/18 passing tests in `shell.component.spec.ts`.

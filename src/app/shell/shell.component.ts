@@ -55,7 +55,7 @@ interface ServiceStatusDragState {
   panelStartTop: number;
 }
 
-export const EXPECTED_API_VERSION = '4.12.3';
+export const EXPECTED_API_VERSION = '4.12.4';
 
 interface ServiceStatusViewModel {
   health: 'checking' | 'ok' | 'degraded';

@@ -126,13 +126,13 @@ describe('ShellComponent', () => {
   });
 
   it('should expose the current environment version matching the release stamp', () => {
-    expect(component.version).toBe('4.12.9');
+    expect(component.version).toBe('4.12.10');
   });
 
-  it('pins expected API version to 4.12.3 in checking status fallback', () => {
-    expect(EXPECTED_API_VERSION).toBe('4.12.3');
+  it('pins expected API version to 4.12.4 in checking status fallback', () => {
+    expect(EXPECTED_API_VERSION).toBe('4.12.4');
     const checking = (component as any).buildCheckingStatus();
-    expect(checking.apiVersion).toBe('4.12.3');
+    expect(checking.apiVersion).toBe('4.12.4');
   });
 
   it('loads service status details for the footer card', fakeAsync(() => {
@@ -233,6 +233,7 @@ describe('ShellComponent', () => {
 
   it('filters and scopes the version change log to markdown-backed versions only', () => {
     expect(component.filteredChangeLogVersions.map(release => release.version)).toEqual([
+      '4.12.10',
       '4.12.9',
       '4.12.8',
       '4.12.7',
@@ -260,6 +261,7 @@ describe('ShellComponent', () => {
       '3.10.0'
     ]);
     expect(component.visibleChangeLogReleases.map(release => release.version)).toEqual([
+      '4.12.10',
       '4.12.9',
       '4.12.8',
       '4.12.7',
@@ -286,7 +288,7 @@ describe('ShellComponent', () => {
       '3.12.0',
       '3.10.0'
     ]);
-    expect(component.changeLogSummary).toBe('Showing all 25 recorded releases.');
+    expect(component.changeLogSummary).toBe('Showing all 26 recorded releases.');
 
     component.changeLogVersionQuery = 'rc3';
     expect(component.filteredChangeLogVersions.map(release => release.version)).toEqual(['3.10.0-rc3']);
@@ -298,6 +300,7 @@ describe('ShellComponent', () => {
     component.selectChangeLogVersion('3.10.0-rc3');
     expect(component.selectedChangeLogVersion).toBe('');
     expect(component.visibleChangeLogReleases.map(release => release.version)).toEqual([
+      '4.12.10',
       '4.12.9',
       '4.12.8',
       '4.12.7',

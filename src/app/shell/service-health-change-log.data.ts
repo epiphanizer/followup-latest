@@ -15,6 +15,31 @@ export interface ServiceHealthChangeLogRelease {
 
 export const SERVICE_HEALTH_CHANGE_LOG: ServiceHealthChangeLogRelease[] = [
   {
+    version: '4.12.10',
+    recordedAt: '2026-11-30',
+    label: 'Wizard Bridge Active Facility & Client Group Scope Filtering Across All Report Sheets',
+    notes:
+      'Excludes inactive and archived facilities and client operation groups across every Wizard Bridge Excel report stored procedure and cached workbook snapshot so Master Summary, Star Summary, and Conversations & Messages contain only active client groups and active facilities.',
+    entries: [
+      {
+        scope: 'Database',
+        summary:
+          'Enforced active facility and client-group scope filters across all Wizard Bridge SQL reporting procedures.',
+        evidence:
+          'Authored and applied migration_sql/v4/v4.12.4_01_wizard-bridge-active-scope-filters.sql on followup_alpha_20260517 enforcing ISNULL(operationActive, 1) = 1, ISNULL(operationArchived, 0) = 0, ISNULL(operationGroupActive, 1) = 1, and ISNULL(active, 1) = 1 across sp_getAggregateCountsByDateRange, sp_getAggregateCountsByDateRange2, sp_getPatientDischargeCountByTypeByDateRange2, sp_getNotificationCountByTypeByDateRange, sp_getDischargeDetailsByDateRange, and sp_getConversationsAndMessagesByDateRange. Verified 0 archived/inactive rows leak across Master Summary (74 -> 70 active rows), Conversations & Messages (70 rows), and Star Summary.',
+        source: 'v4.12.4_01 Wizard Bridge active scope SQL migration (2026-11-30)'
+      },
+      {
+        scope: 'API',
+        summary:
+          'Removed archived facility rows from Wizard Bridge workbook snapshots and promoted API to v4.12.4.',
+        evidence:
+          'Rebuilt deployment/resources/data.xlsx and deployment/resources/data-dev.xlsx with archived facilities (Riverwalk, Fox Hollow, Houston Transitional, North Houston) stripped from cached worksheet rows and extended scripts/wizard-bridge-workbooks.spec.js with regression assertions across all three report sheets (18/18 API unit tests passing).',
+        source: 'Followup API v4.12.4 Wizard Bridge active scope update (2026-11-30)'
+      }
+    ]
+  },
+  {
     version: '4.12.9',
     recordedAt: '2026-11-30',
     label: 'Wizard Bridge Conversations & Messages Excel Sheet & SQL Breakout',
