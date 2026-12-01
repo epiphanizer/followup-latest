@@ -15,6 +15,31 @@ export interface ServiceHealthChangeLogRelease {
 
 export const SERVICE_HEALTH_CHANGE_LOG: ServiceHealthChangeLogRelease[] = [
   {
+    version: '4.12.9',
+    recordedAt: '2026-11-30',
+    label: 'Wizard Bridge Conversations & Messages Excel Sheet & SQL Breakout',
+    notes:
+      'Adds a dedicated Conversations & Messages worksheet and parameterized SQL stored procedure to the Wizard Bridge Excel workbook (/data) so client reporting can collect both Conversations (Contacted) and Messages (Left Message) separately and combined as Conversations & Messages without altering existing Master Summary or Star Summary tabs.',
+    entries: [
+      {
+        scope: 'Database',
+        summary:
+          'Added idempotent stored procedure sp_getConversationsAndMessagesByDateRange and applied to alpha database.',
+        evidence:
+          'Authored migration_sql/v4/v4.12.3_01_wizard-bridge-conversations-and-messages.sql with FollowupService and readonlylogin EXECUTE grants and applied to followup_alpha_20260517 (~224ms runtime). Verified 0 count discrepancies on Calls Made and Conversations against sp_getCombinedData across all 74 active facilities while breaking out Messages (patientCallStatusLabelId = 8), Conversations & Messages (6 or 8), and No Answer (7).',
+        source: 'v4.12.3_01 Wizard Bridge Conversations & Messages SQL migration (2026-11-30)'
+      },
+      {
+        scope: 'API',
+        summary:
+          'Added Conversations & Messages sheet to production data.xlsx and synchronized alpha data-dev.xlsx in API v4.12.3.',
+        evidence:
+          'Updated deployment/resources/data.xlsx (DATABASE=followup) and deployment/resources/data-dev.xlsx (DATABASE=followup_alpha_20260517) to expose 4 sheets (Inputs, Master Summary, Star Summary, Conversations & Messages) bound to Inputs!$H$3 and Inputs!$H$4. Added scripts/wizard-bridge-workbooks.spec.js verifying OOXML schema, ODBC database targets, and /data host selection (18/18 API unit tests passing).',
+        source: 'Followup API v4.12.3 Wizard Bridge workbook update (2026-11-30)'
+      }
+    ]
+  },
+  {
     version: '4.12.8',
     recordedAt: '2026-10-20',
     label: 'Patient Intake Single Primary Contact Requirement & Additional Contact Removal',
